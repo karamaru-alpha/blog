@@ -60,13 +60,13 @@ const ogImage = og ? (await getImage({ src: og, width: 1200, format: 'jpg' })).s
   article { background: var(--panel); padding: 2.75rem 3rem 3rem; }
   h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.45; margin: .25rem 0 2.25rem; word-break: auto-phrase; }
   time, .pager small { color: var(--muted); }
-  .toc { background: var(--panel); padding: .75rem; max-height: calc(100vh - 4rem); overflow-y: auto; position: sticky; top: 2rem; align-self: start; font-size: .85rem; line-height: 1.6; }
-  .toc-narrow { display: none; margin-bottom: 2rem; padding: .75rem 1rem; background: var(--surface); }
+  .toc { background: var(--panel); padding: .75rem; max-height: calc(100vh - 4rem); overflow-y: auto; position: sticky; top: 2rem; align-self: start; font-size: .75rem; line-height: 1.55; }
+  .toc-narrow { display: none; margin-bottom: 2rem; padding: .75rem 1rem; background: var(--surface); color: var(--muted); font-size: .8rem; }
   .toc-narrow summary { cursor: pointer; }
   .toc-narrow ol { list-style: none; margin: .5rem 0 0; padding: 0; }
   .toc-narrow a { display: block; padding: .4rem 0; line-height: 1.6; color: inherit; }
   .toc ol { list-style: none; margin: 0; padding: 0; }
-  .toc a { display: block; padding: .4rem .6rem; color: inherit; text-decoration: none; }
+  .toc a { display: block; padding: .3rem .6rem; color: var(--muted); text-decoration: none; }
   .toc a:hover, .toc a:focus-visible { background: var(--accent); color: var(--black); }
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; }
   .pager a { padding: 1rem 1.25rem; background: var(--surface); color: inherit; line-height: 1.6; text-decoration: none; }
