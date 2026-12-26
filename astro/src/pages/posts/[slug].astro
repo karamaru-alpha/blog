@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import { getImage } from 'astro:assets';
-import Bar from '../../components/Bar.astro';
+import Header from '../../components/Header.astro';
 import Details from '../../components/Details.astro';
 import Figure from '../../components/Figure.astro';
 import Slide from '../../components/Slide.astro';
@@ -16,14 +16,15 @@ export async function getStaticPaths() {
 }
 
 const { post, newer, older } = Astro.props;
-const { title, date, description, image } = post.data;
+const { title, date, description, image, thumbnail } = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
-const og = image && (await getImage({ src: image, width: 1200, format: 'jpg' }));
+const og = image ?? thumbnail;
+const ogImage = og ? (await getImage({ src: og, width: 1200, format: 'jpg' })).src : `/posts/${post.id}/generated.jpg`;
 ---
 
-<Base type="article" title={title} description={description} image={og?.src}>
-  <Bar slot="header" />
+<Base type="article" title={title} description={description} image={ogImage}>
+  <Header slot="header" />
 
   <div class="layout">
     <article>

@@ -13,7 +13,7 @@ const posts = defineCollection({
       image: image().optional(),
       /** 一覧だけに使うサムネイル */
       thumbnail: image().optional(),
-      /** 画像がない記事で、サムネイルの代わりに大きく表示する文字 */
+      /** 画像がない記事のサムネイルを生成するとき、右下に入れる文字 */
       label: z.string().optional(),
       draft: z.boolean().default(false),
     }),

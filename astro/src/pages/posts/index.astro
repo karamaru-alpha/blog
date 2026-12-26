@@ -1,5 +1,5 @@
 ---
-import Bar from '../../components/Bar.astro';
+import Header from '../../components/Header.astro';
 import Base from '../../layouts/Base.astro';
 import { formatDate, getPosts } from '../../lib/posts';
 
@@ -7,7 +7,7 @@ const years = Map.groupBy(await getPosts(), (post) => formatDate(post.data.date)
 ---
 
 <Base title="記事一覧" description="からまるのブログの全記事を、新しい順に並べた一覧です。">
-  <Bar slot="header" />
+  <Header slot="header" />
   <div class="panel">
     <h1>記事一覧</h1>
     {[...years].map(([year, posts]) => (

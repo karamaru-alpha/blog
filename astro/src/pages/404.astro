@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import face from '../assets/karamaru-face.webp';
-import Bar from '../components/Bar.astro';
+import Header from '../components/Header.astro';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base title="ページが見つかりません" noindex>
-  <Bar slot="header" />
+  <Header slot="header" />
   <div class="panel">
     <div class="code" aria-hidden="true">
       4<Image src={face} alt="" width={208} densities={[1, 2, 3]} loading="eager" />4
