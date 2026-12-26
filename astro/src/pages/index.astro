@@ -24,12 +24,11 @@ const years = Map.groupBy(await getPosts(), (post) => formatDate(post.data.date)
           <h2 id={`y${year}`}>{year}</h2>
           <ul>
             {posts.map(({ id, data }) => {
-              const thumbnail = data.image ?? data.thumbnail;
               return (
                 <li>
                   <a href={`/posts/${id}/`}>
-                    {thumbnail ? (
-                      <Image class="thumb" src={thumbnail} alt="" width={384} height={216} fit="cover" densities={[1, 2]} />
+                    {data.thumbnail ? (
+                      <Image class="thumb" src={data.thumbnail} alt="" width={384} densities={[1, 2]} style={{ objectPosition: data.thumbnailPosition }} />
                     ) : (
                       <img class="thumb" src={`/posts/${id}/generated.webp`} alt="" width={768} height={432} loading="lazy" decoding="async" />
                     )}
