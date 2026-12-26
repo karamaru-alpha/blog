@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import karamaru from '../assets/karamaru-cutout.png';
+import face from '../assets/karamaru-face.webp';
 import Bar from '../components/Bar.astro';
 import Base from '../layouts/Base.astro';
 ---
@@ -8,21 +8,25 @@ import Base from '../layouts/Base.astro';
 <Base title="ページが見つかりません" noindex>
   <Bar slot="header" />
   <div class="panel">
-    <Image src={karamaru} alt="" width={240} densities={[1, 2]} loading="eager" />
-    <h1>ページが見つかりません</h1>
-    <p>URLが間違っているか、ページがなくなった可能性があります。</p>
+    <div class="code" aria-hidden="true">
+      4<Image src={face} alt="" width={208} densities={[1, 2, 3]} loading="eager" />4
+    </div>
+    <h1>迷子になっちゃったみたい</h1>
+    <p>お探しのページは見つかりませんでした。</p>
     <a href="/posts/">記事一覧へ</a>
   </div>
 </Base>
 
 <style>
-  .panel { max-width: 40rem; margin: 2.5rem auto 5rem; padding: 2.5rem 1.5rem 3rem; background: var(--panel); text-align: center; }
-  img { display: block; width: 15rem; height: auto; margin: auto; background: var(--accent); }
-  h1 { font: 400 clamp(1.3rem, 5vw, 2rem) / 1.4 var(--display); margin: 1.75rem 0 .75rem; }
-  p { margin: 0 0 1.75rem; word-break: auto-phrase; }
-  a { display: inline-block; padding: .75rem 2rem; background: var(--surface); color: inherit; text-decoration: none; }
-  a:hover, a:focus-visible { background: var(--accent); color: var(--black); }
+  .panel { max-width: 50rem; margin: 2.5rem auto 5rem; padding: 3.5rem 1.5rem 4rem; background: var(--panel); text-align: center; }
+  /* 0 の代わりに、丸の中のからまるを置く */
+  .code { --size: clamp(5rem, 26vw, 13rem); display: flex; justify-content: center; align-items: center; gap: calc(var(--size) * .04); font: 400 calc(var(--size) * 1.12) / 1 var(--display); }
+  .code img { width: var(--size); height: var(--size); border: calc(var(--size) * .06) solid; border-radius: 50%; background: var(--accent); }
+  h1 { font-size: clamp(1.35rem, 5vw, 1.9rem); line-height: 1.5; margin: 2.25rem 0 .25rem; }
+  p { color: var(--muted); margin: 0 0 2rem; }
+  a { display: inline-block; padding: .8rem 2.5rem; background: var(--accent); color: var(--black); font-weight: 700; text-decoration: none; }
+  a:hover, a:focus-visible { background: var(--black); color: var(--accent); }
   @media (max-width: 40rem) {
-    .panel { margin: .75rem .75rem 2rem; }
+    .panel { margin: .75rem .75rem 2rem; padding: 2.75rem 1rem 3rem; }
   }
 </style>
