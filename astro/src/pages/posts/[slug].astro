@@ -74,6 +74,12 @@ const og = image && (await getImage({ src: image, width: 1200, format: 'jpg' }))
   .pager .newer { grid-column: 2; }
   .pager .all { grid-column: 1 / -1; text-align: center; }
   .pager small { display: block; }
+  .layout:not(:has(.toc)) { grid-template-columns: minmax(0, 50rem); justify-content: center; }
+  /* 幅に余裕があれば、目次の反対側にも同じ余白を取って本文を中央に置く */
+  @media (min-width: 84rem) {
+    .layout:has(.toc) { max-width: 83rem; grid-template-columns: 13rem minmax(0, 50rem) 13rem; }
+    .layout:has(.toc) article { grid-column: 2; }
+  }
   @media (max-width: 70rem) {
     .layout { grid-template-columns: minmax(0, 50rem); justify-content: center; }
     .toc { display: none; }
