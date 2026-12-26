@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Base from '../layouts/Base.astro';
 import { formatDate, getPosts } from '../lib/posts';
+import { generatedUrl } from '../lib/thumbnail';
 
 const years = Map.groupBy(await getPosts(), (post) => formatDate(post.data.date).slice(0, 4));
 ---
@@ -23,14 +24,15 @@ const years = Map.groupBy(await getPosts(), (post) => formatDate(post.data.date)
         <section aria-labelledby={`y${year}`}>
           <h2 id={`y${year}`}>{year}</h2>
           <ul>
-            {posts.map(({ id, data }) => {
+            {posts.map(async (post) => {
+              const { id, data } = post;
               return (
                 <li>
                   <a href={`/posts/${id}/`}>
                     {data.thumbnail ? (
                       <Image class="thumb" src={data.thumbnail} alt="" width={384} densities={[1, 2]} style={{ objectPosition: data.thumbnailPosition }} />
                     ) : (
-                      <img class="thumb" src={`/posts/${id}/generated.webp`} alt="" width={768} height={432} loading="lazy" decoding="async" />
+                      <img class="thumb" src={await generatedUrl(post, 'generated.webp')} alt="" width={768} height={432} loading="lazy" decoding="async" />
                     )}
                     <div class="text">
                       <h3>{data.title}</h3>

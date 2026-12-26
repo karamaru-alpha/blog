@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { CollectionEntry } from 'astro:content';
@@ -79,9 +80,29 @@ async function render({ title, titleLines, label }: CollectionEntry<'posts'>['da
   return sharp(Buffer.from(svg));
 }
 
-export const formats = {
+type Post = CollectionEntry<'posts'>;
+
+const formats = {
   /** 一覧用 */
-  'generated.webp': async (data: CollectionEntry<'posts'>['data']) => (await render(data)).resize(768).webp({ quality: 85 }).toBuffer(),
+  'generated.webp': async (data: Post['data']) => (await render(data)).resize(768).webp({ quality: 85 }).toBuffer(),
   /** SNS で共有されたときの画像用 */
-  'generated.jpg': async (data: CollectionEntry<'posts'>['data']) => (await render(data)).jpeg({ quality: 88 }).toBuffer(),
+  'generated.jpg': async (data: Post['data']) => (await render(data)).jpeg({ quality: 88 }).toBuffer(),
 };
+export type FileName = keyof typeof formats;
+export const fileNames = Object.keys(formats) as FileName[];
+
+const cache = new Map<string, Promise<Buffer>>();
+
+/** 生成した画像を返す。ビルド中は同じ画像を使い回す。 */
+export function generate({ id, data }: Post, file: FileName): Promise<Buffer> {
+  const key = JSON.stringify([id, file, data.title, data.titleLines, data.label]);
+  const image = cache.get(key) ?? formats[file](data);
+  cache.set(key, image);
+  return image;
+}
+
+/** 生成した画像の URL を返す。絵が変わったときに古いキャッシュが使われないよう、内容のハッシュを付ける。 */
+export async function generatedUrl(post: Post, file: FileName) {
+  const hash = createHash('sha256').update(await generate(post, file)).digest('hex').slice(0, 8);
+  return `/posts/${post.id}/${file}?v=${hash}`;
+}

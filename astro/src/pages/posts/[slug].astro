@@ -9,6 +9,7 @@ import Tweet from '../../components/Tweet.astro';
 import YouTube from '../../components/YouTube.astro';
 import Base from '../../layouts/Base.astro';
 import { formatDate, getPosts } from '../../lib/posts';
+import { generatedUrl } from '../../lib/thumbnail';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -20,7 +21,7 @@ const { title, date, description, image, thumbnail } = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 const og = image ?? thumbnail;
-const ogImage = og ? (await getImage({ src: og, width: 1200, format: 'jpg' })).src : `/posts/${post.id}/generated.jpg`;
+const ogImage = og ? (await getImage({ src: og, width: 1200, format: 'jpg' })).src : await generatedUrl(post, 'generated.jpg');
 ---
 
 <Base type="article" title={title} description={description} image={ogImage}>
