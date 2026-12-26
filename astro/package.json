@@ -1,0 +1,26 @@
+{
+  "name": "karamaru-blog",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource/dela-gothic-one": "^6.0.0",
+    "astro": "^7.5.3",
+    "budoux": "^0.11.0",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}

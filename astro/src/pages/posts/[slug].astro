@@ -1,0 +1,95 @@
+---
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Header from '../../components/Header.astro';
+import Details from '../../components/Details.astro';
+import Figure from '../../components/Figure.astro';
+import Slide from '../../components/Slide.astro';
+import Tweet from '../../components/Tweet.astro';
+import YouTube from '../../components/YouTube.astro';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+
+const { post, newer, older } = Astro.props;
+const { title, date, description, image, thumbnail } = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const og = image ?? thumbnail;
+const ogImage = og ? (await getImage({ src: og, width: 1200, format: 'jpg' })).src : `/posts/${post.id}/generated.jpg`;
+---
+
+<Base type="article" title={title} description={description} image={ogImage}>
+  <Header slot="header" />
+
+  <div class="layout">
+    <article>
+      <header>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <h1>{title}</h1>
+      </header>
+      {toc.length > 0 && (
+        <details class="toc-narrow">
+          <summary>目次</summary>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </details>
+      )}
+      <div class="prose">
+        <Content components={{ Details, Figure, Slide, Tweet, YouTube }} />
+      </div>
+      <nav class="pager" aria-label="ほかの記事">
+        {older && <a class="older" href={`/posts/${older.id}/`}><small>前の記事</small>{older.data.title}</a>}
+        {newer && <a class="newer" href={`/posts/${newer.id}/`}><small>次の記事</small>{newer.data.title}</a>}
+        <a class="all" href="/posts/">記事一覧へ</a>
+      </nav>
+    </article>
+    {toc.length > 0 && (
+      <nav class="toc" aria-label="目次">
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    )}
+  </div>
+</Base>
+
+<style>
+  .layout { max-width: 68rem; margin: auto; padding: 2.5rem 1.5rem 5rem; display: grid; grid-template-columns: minmax(0, 50rem) 1fr; gap: 2rem; }
+  article { background: var(--panel); padding: 2.75rem 3rem 3rem; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.45; margin: .25rem 0 2.25rem; word-break: auto-phrase; }
+  time, .pager small { color: var(--muted); }
+  .toc { background: var(--panel); padding: .75rem; max-height: calc(100vh - 4rem); overflow-y: auto; position: sticky; top: 2rem; align-self: start; font-size: .75rem; line-height: 1.55; }
+  .toc-narrow { display: none; margin-bottom: 2rem; padding: .75rem 1rem; background: var(--surface); color: var(--muted); font-size: .8rem; }
+  .toc-narrow summary { cursor: pointer; }
+  .toc-narrow ol { list-style: none; margin: .5rem 0 0; padding: 0; }
+  .toc-narrow a { display: block; padding: .4rem 0; line-height: 1.6; color: inherit; }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc a { display: block; padding: .3rem .6rem; color: var(--muted); text-decoration: none; }
+  .toc a:hover, .toc a:focus-visible { background: var(--accent); color: var(--black); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; }
+  .pager a { padding: 1rem 1.25rem; background: var(--surface); color: inherit; line-height: 1.6; text-decoration: none; }
+  .pager a:hover, .pager a:focus-visible { background: var(--accent); color: var(--black); }
+  .pager a:is(:hover, :focus-visible) small { color: inherit; }
+  .pager .newer { grid-column: 2; }
+  .pager .all { grid-column: 1 / -1; text-align: center; }
+  .pager small { display: block; }
+  .layout:not(:has(.toc)) { grid-template-columns: minmax(0, 50rem); justify-content: center; }
+  /* 幅に余裕があれば、目次の反対側にも同じ余白を取って本文を中央に置く */
+  @media (min-width: 84rem) {
+    .layout:has(.toc) { max-width: 83rem; grid-template-columns: 13rem minmax(0, 50rem) 13rem; }
+    .layout:has(.toc) article { grid-column: 2; }
+  }
+  @media (max-width: 70rem) {
+    .layout { grid-template-columns: minmax(0, 50rem); justify-content: center; }
+    .toc { display: none; }
+    .toc-narrow { display: block; }
+  }
+  @media (max-width: 40rem) {
+    .layout { padding: .75rem .75rem 2rem; }
+    article { padding: 1.5rem 1.1rem 2rem; }
+    .pager { grid-template-columns: 1fr; }
+    .pager .newer { grid-column: auto; }
+  }
+</style>

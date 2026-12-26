@@ -1,0 +1,9 @@
+---
+const { src } = Astro.props as { src: string };
+---
+
+<blockquote class="twitter-tweet"><a href={src}>X の投稿を見る</a></blockquote>
+<script is:inline>
+  if (matchMedia('(prefers-color-scheme: dark)').matches) document.currentScript.previousElementSibling.dataset.theme = 'dark';
+</script>
+<script is:inline async src="https://platform.twitter.com/widgets.js"></script>

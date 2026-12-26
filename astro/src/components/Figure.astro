@@ -1,0 +1,27 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: string;
+  width?: string;
+  class?: string;
+  alt?: string;
+  caption?: string;
+}
+
+const { src, width = '720', class: align = 'center', alt, caption } = Astro.props;
+const isRemote = src.startsWith('https://');
+const images = import.meta.glob<{ default: ImageMetadata }>('../content/posts/*/*.{jpg,jpeg,png,gif,webp}');
+const load = images[`../content/posts/${Astro.params.slug}/${src}`];
+if (!isRemote && !load) throw new Error(`画像が見つかりません: ${Astro.params.slug}/${src}`);
+const image = isRemote ? undefined : (await load()).default;
+const displayWidth = Math.min(Number.parseInt(width), image?.width ?? Infinity);
+---
+
+<figure class={align}>
+  {image
+    ? <Image src={image} alt={alt ?? caption ?? ''} width={displayWidth} densities={[1, 2]} />
+    : <img src={src} alt={alt ?? caption ?? ''} width={displayWidth} loading="lazy" />}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

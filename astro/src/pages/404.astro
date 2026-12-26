@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import face from '../assets/karamaru-face.webp';
+import Header from '../components/Header.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="ページが見つかりません" noindex>
+  <Header slot="header" />
+  <div class="panel">
+    <div class="code" aria-hidden="true">
+      4<Image src={face} alt="" width={208} densities={[1, 2, 3]} loading="eager" />4
+    </div>
+    <h1>迷子になっちゃったみたい</h1>
+    <p>お探しのページは見つかりませんでした。</p>
+    <a href="/posts/">記事一覧へ</a>
+  </div>
+</Base>
+
+<style>
+  .panel { max-width: 50rem; margin: 2.5rem auto 5rem; padding: 3.5rem 1.5rem 4rem; background: var(--panel); text-align: center; }
+  /* 0 の代わりに、丸の中のからまるを置く */
+  .code { --size: clamp(5rem, 26vw, 13rem); display: flex; justify-content: center; align-items: center; gap: calc(var(--size) * .04); font: 400 calc(var(--size) * 1.12) / 1 var(--display); }
+  .code img { width: var(--size); height: var(--size); border: calc(var(--size) * .06) solid; border-radius: 50%; background: var(--accent); }
+  h1 { font-size: clamp(1.35rem, 5vw, 1.9rem); line-height: 1.5; margin: 2.25rem 0 .25rem; }
+  p { color: var(--muted); margin: 0 0 2rem; }
+  a { display: inline-block; padding: .8rem 2.5rem; background: var(--accent); color: var(--black); font-weight: 700; text-decoration: none; }
+  a:hover, a:focus-visible { background: var(--black); color: var(--accent); }
+  @media (max-width: 40rem) {
+    .panel { margin: .75rem .75rem 2rem; padding: 2.75rem 1rem 3rem; }
+  }
+</style>
