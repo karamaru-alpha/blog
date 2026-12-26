@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import karamaru from '../assets/karamaru-cutout.png';
+---
+
+<header class="bar">
+  <a href="/">
+    <Image src={karamaru} alt="" width={96} height={96} fit="cover" />
+    からまるのブログ
+  </a>
+</header>
+
+<style>
+  .bar { background: var(--accent); }
+  .bar a { max-width: 68rem; margin: auto; padding: .5rem 1.5rem; display: flex; align-items: center; gap: .7rem; font-size: 1rem; font-family: var(--display); color: var(--black); text-decoration: none; }
+  .bar a:focus-visible { outline-color: var(--black); outline-offset: -4px; }
+  .bar img { background: var(--accent); width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+  @media (max-width: 40rem) {
+    .bar a { padding-inline: 1.25rem; }
+  }
+</style>

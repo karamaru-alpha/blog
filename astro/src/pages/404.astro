@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import karamaru from '../assets/karamaru-cutout.png';
+import Bar from '../components/Bar.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="ページが見つかりません" noindex>
+  <Bar slot="header" />
+  <div class="panel">
+    <Image src={karamaru} alt="" width={240} densities={[1, 2]} loading="eager" />
+    <h1>ページが見つかりません</h1>
+    <p>URLが間違っているか、ページがなくなった可能性があります。</p>
+    <a href="/posts/">記事一覧へ</a>
+  </div>
+</Base>
+
+<style>
+  .panel { max-width: 40rem; margin: 2.5rem auto 5rem; padding: 2.5rem 1.5rem 3rem; background: var(--panel); text-align: center; }
+  img { display: block; width: 15rem; height: auto; margin: auto; background: var(--accent); }
+  h1 { font: 400 clamp(1.3rem, 5vw, 2rem) / 1.4 var(--display); margin: 1.75rem 0 .75rem; }
+  p { margin: 0 0 1.75rem; word-break: auto-phrase; }
+  a { display: inline-block; padding: .75rem 2rem; background: var(--surface); color: inherit; text-decoration: none; }
+  a:hover, a:focus-visible { background: var(--accent); color: var(--black); }
+  @media (max-width: 40rem) {
+    .panel { margin: .75rem .75rem 2rem; }
+  }
+</style>

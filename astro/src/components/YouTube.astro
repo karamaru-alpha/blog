@@ -1,0 +1,5 @@
+---
+const { id } = Astro.props as { id: string };
+---
+
+<iframe class="embed" src={`https://www.youtube-nocookie.com/embed/${id}`} title="YouTube 動画" loading="lazy" allowfullscreen></iframe>

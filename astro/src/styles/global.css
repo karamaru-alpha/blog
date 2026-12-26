@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light dark;
+  --black: #17191a;
+  /* イラストの髪に合わせた黄色。背景や模様の色もここから作る */
+  --accent: #ffdb5c;
+  --bg: light-dark(color-mix(in oklab, var(--accent) 28%, white), color-mix(in oklab, var(--accent) 5%, #141617));
+  --pattern: light-dark(color-mix(in oklab, var(--accent) 62%, white), color-mix(in oklab, var(--accent) 13%, #141617));
+  --panel: light-dark(color-mix(in oklab, var(--accent) 3%, white), color-mix(in oklab, var(--accent) 7%, #1e2122));
+  --surface: light-dark(color-mix(in oklab, var(--accent) 18%, white), color-mix(in oklab, var(--accent) 12%, #272b2c));
+  --text: light-dark(#17191a, #e9ecec);
+  /* 日付など、控えめに見せる文字 */
+  --muted: light-dark(#6b6a63, #b0b2ac);
+  --link: light-dark(#7a5800, color-mix(in oklab, var(--accent) 75%, white));
+  --display: 'Dela Gothic One', 'Hiragino Sans', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; background: var(--bg); }
+/* イラストの髪のハイライトに合わせた三角の模様 */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; background: var(--pattern);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='160' fill='none' stroke='%23000' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M22 24l34 6-22 28zM118 96l30-10-6 34z'/%3E%3Cpath d='M112 26l14 3-9 11zM40 112l13-4-3 14z' fill='%23000'/%3E%3C/svg%3E");
+}
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; color: var(--text); font: 1rem/1.9 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic Medium', sans-serif; overflow-wrap: anywhere; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--bg); z-index: 1; }
+
+main { flex: 1; }
+body > footer { background: var(--black); color: #e6ebeb; padding: 2rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2.5rem; }
+body > footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+body > footer a { color: inherit; }
+body > footer small { color: #b0b2ac; }
+
+.prose h2 { font-size: 1.6rem; line-height: 1.5; margin: 4rem 0 1.25rem; }
+.prose h2::before { content: ''; display: block; width: 3rem; height: .5rem; background: var(--accent); margin-bottom: .75rem; }
+.prose h3 { font-size: 1.2rem; line-height: 1.6; margin: 2.75rem 0 1rem; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.4rem; }
+.prose ul, .prose ol { padding-left: 1.5rem; }
+.prose blockquote:not(.twitter-tweet) { margin: 0 0 1.4rem; padding: 1.25rem 1.5rem; background: var(--surface); }
+.prose blockquote p:last-child { margin: 0; }
+.prose figure { margin: 2rem 0; }
+.prose figure img { display: block; max-width: 100%; height: auto; margin: auto; }
+.prose figure.left img { margin-left: 0; }
+.prose figcaption { color: var(--muted); text-align: center; font-size: .85rem; }
+.prose .embed { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; margin: 2rem 0; }
+/* 埋め込みの角の外側が、ダークモードで白く塗られるのを防ぐ */
+.prose :is(.embed, .twitter-tweet iframe) { color-scheme: light; }
+.prose code { font-family: var(--mono); font-size: .875em; }
+.prose pre code { font-size: 1em; }
+.prose :not(pre) > code { background: var(--surface); padding: .15em .4em; }
+.prose pre { padding: 1.25rem; overflow-x: auto; font-size: .875rem; line-height: 1.6; background: var(--surface) !important; margin: 0 0 1.4rem; }
+.prose pre.small-font75 { font-size: .8125rem; }
+.prose pre.small-font50 { font-size: .75rem; }
+.prose .linenos { counter-reset: line; }
+.prose .linenos .line::before { counter-increment: line; content: counter(line); display: inline-block; width: 2ch; margin-right: 1.5ch; text-align: right; opacity: .65; }
+.prose details { margin: 0 0 1.4rem; background: var(--surface); }
+.prose summary { cursor: pointer; padding: .75rem 1.25rem; font-family: var(--mono); font-size: .875rem; }
+.prose details pre { margin: 0; }
